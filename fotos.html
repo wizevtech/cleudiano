@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cleud Lopes - Fotos</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="txt">Cleud <span>Lopes</span></a>
+            <div class="hamburger" id="hamburger" aria-label="Abrir menu" role="button" tabindex="0">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="musicas.html">Músicas</a></li>
+                <li><a href="fotos.html">Fotos</a></li>
+                <li><a href="agenda.html">Agenda</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="fotos">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="text-align: center; margin: 1rem 0 2rem 0; color: var(--dourado);">Fotos</h2>
+            </div>
+            <div class="galeria-grid">
+                <!-- Linha 1 -->
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft1.jpg" alt="Cleud Lopes no palco" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft2.jpg" alt="Show Cleud Lopes" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galeria-caption">
+                    <p style="color: #d47a7a;">Te amo! te amo! te amo!</p>
+                    <p style="color: #d47a7a;">Em reticências...</p>
+                    <p style="color: #d47a7a;">O meu amor por ti</p>
+                    <p style="color: #7aa684;">É do tamanho do mundo</p>
+                    <p class="emoji-big">🌏</p>
+                </div>
+
+                <!-- Linha 2 -->
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft4.jpg" alt="Show Cleud Lopes" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft5.jpg" alt="Cleud no estúdio" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galeria-caption">
+                    <p style="color: #c7b6e1;">Ô lua prateada,</p>
+                    <p style="color: #b4a0cc;">me conte um segredo.</p>
+                    <p style="color: #9d8fbf;">Por que que a gente ama</p>
+                    <p style="color: #8c7aad;">e sempre sente medo?</p>
+                    <p class="emoji-big">🌕</p>
+                </div>
+
+                <!-- Linha 3 -->
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft3.jpg" alt="Cleud Lopes" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft6.jpg" alt="Cleud Lopes" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="galeria-caption">
+                    <p style="color: #a39f91;">Se não existisse,</p>
+                    <p style="color: #a39f91;">não teria cidade,</p>
+                    <p style="color: #a39f91;">não teria saudade</p>
+                    <p style="color: #a39f91;">e nem sequer ilusão.</p>
+                    <p class="emoji-big">🌌</p>
+                </div>
+
+                <!-- Linha 4 (imagem única) -->
+                <div class="galeria-item" tabindex="0">
+                    <img src="./conteudo/imagens/fts/ft7.jpg" alt="Cleud Lopes" />
+                    <div class="galeria-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de foto -->
+    <div id="modal-foto" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-caption">
+        <div class="modal-wrapper" role="document">
+            <button class="close-modal" aria-label="Fechar modal">✕</button>
+            <img class="modal-content" src="" alt="Foto ampliada" />
+            <div class="modal-caption"></div>
+        </div>
+    </div>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="conteudo/imagens/logos/logo.png" alt="Cleud Lopes" class="footer-logo-img" />
+            </div>
+            <p class="copyright">&copy; 2025 Cleud Lopes. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        /*
+                  FIX-RÁPIDO para galeria: cria modal se necessário + delegação resiliente
+                  Cole este bloco no fim do fotos.html, antes do </body>.
+                */
+        (function() {
+            if (window.__GAL_FIX_BOUND) return; // evita binds duplicados
+            window.__GAL_FIX_BOUND = true;
+
+            const MODAL_ID = 'modal-foto';
+            const ITEM_SELECTOR = '.galeria-item';
+            const IMG_SEL = 'img';
+
+            // cria modal simples se não existir
+            function ensureModalExists() {
+                if (document.getElementById(MODAL_ID)) return document.getElementById(MODAL_ID);
+
+                const modal = document.createElement('div');
+                modal.id = MODAL_ID;
+                modal.setAttribute('aria-hidden', 'true');
+                // estilo inline para garantir visibilidade e z-index sem depender do CSS
+                modal.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.78);z-index:2147483000;padding:20px;box-sizing:border-box;';
+
+                const wrapper = document.createElement('div');
+                wrapper.style.cssText = 'position:relative;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;';
+
+                const btn = document.createElement('button');
+                btn.className = 'close-modal';
+                btn.setAttribute('aria-label', 'Fechar');
+                btn.textContent = '✕';
+                btn.style.cssText = 'position:absolute;top:8px;right:8px;background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;padding:6px;';
+
+                const img = document.createElement('img');
+                img.className = 'modal-content';
+                img.style.cssText = 'max-width:100%;max-height:80vh;border-radius:8px;display:block;box-shadow:0 6px 30px rgba(0,0,0,0.6);';
+
+                const caption = document.createElement('div');
+                caption.className = 'modal-caption';
+                caption.style.cssText = 'color:#fff;margin-top:10px;text-align:center;font-size:14px;max-width:90%;word-break:break-word;';
+
+                wrapper.appendChild(btn);
+                wrapper.appendChild(img);
+                wrapper.appendChild(caption);
+                modal.appendChild(wrapper);
+                document.body.appendChild(modal);
+
+                // fechar ao clicar no X
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeModal(modal);
+                });
+
+                // fechar ao clicar fora (no overlay)
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal(modal);
+                });
+
+                // ESC fecha
+                document.addEventListener('keydown', function escHandler(e) {
+                    if ((e.key === 'Escape' || e.key === 'Esc') && modal.classList.contains('open')) {
+                        closeModal(modal);
+                    }
+                });
+
+                return modal;
+            }
+
+            function openModal(modal, src, alt, caption) {
+                if (!modal) return;
+                const img = modal.querySelector('.modal-content');
+                const cap = modal.querySelector('.modal-caption');
+                if (img) {
+                    img.src = src || '';
+                    img.alt = alt || '';
+                }
+                if (cap) cap.textContent = caption || (alt || '');
+                modal.style.display = 'flex';
+                // força reflow antes de adicionar classe (suave)
+                requestAnimationFrame(() => modal.classList.add('open'));
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal(modal) {
+                if (!modal) return;
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                // esconde depois de animação curta
+                setTimeout(() => {
+                    try {
+                        modal.style.display = 'none';
+                        const img = modal.querySelector('.modal-content');
+                        if (img) img.src = '';
+                        const cap = modal.querySelector('.modal-caption');
+                        if (cap) cap.textContent = '';
+                    } catch (e) {}
+                }, 180);
+            }
+
+            // delegação: responde a clicks em .galeria-item independentemente de quando o DOM mudou
+            document.addEventListener('click', function handler(e) {
+                const item = e.target.closest(ITEM_SELECTOR);
+                if (!item) return;
+                const img = item.querySelector(IMG_SEL);
+                if (!img) return;
+
+                // garante modal presente
+                const modal = ensureModalExists();
+                // tenta pegar link para versão full (data-full, data-src, src)
+                const full = img.getAttribute('data-full') || img.getAttribute('data-src') || img.src || '';
+                const caption = img.getAttribute('data-caption') || img.alt || '';
+                openModal(modal, full, img.alt || '', caption);
+            }, true); // use captura true para garantir que pega antes de outros listeners que possam pararPropagation
+
+            // MutationObserver: se sua SPA substituir #app, garante modal criado novamente quando necessário
+            const mo = new MutationObserver((mutations) => {
+                // invoca ensureModalExists caso não exista (idempotente)
+                if (!document.getElementById(MODAL_ID)) ensureModalExists();
+            });
+            mo.observe(document.documentElement || document.body, {
+                childList: true,
+                subtree: true
+            });
+
+            // info pra debug rápido
+            console.log('Patch galeria ativo — handler de clique e modal de emergência prontos');
+            // expose quick check
+            window.__GAL_FIX_ACTIVE = true;
+        })();
+    </script>
+
+</body>
+
+</html>
